@@ -1692,6 +1692,9 @@ rg Name */**.java
 # 搜索
 rg Name -g '*.java'
 
+# 搜索单词
+rg -w 'Args' -g '*.zig'  /opt/zig/lib/
+
 # 管道使用
 ll | rg .sh
 

@@ -464,6 +464,30 @@ select c.code_id, c.invite_code, c.status, g.guest_name, g.company, g.post, i.in
 
 
 
+### SQL 查询
+
+```sql
+select * from pg_indexes where schemaname in ('public');
+```
+
+
+
+
+
+
+
+### 性能分析及优化
+
+```sql
+-- 使用 explain analyze 来分析sql运行情况
+EXPLAIN ANALYZE select * from xx;
+
+-- 刷新统计信息
+ANALYZE guest_invite;
+-- 清理表膨胀
+VACUUM ANALYZE guest_invite;
+```
+
 
 
 
