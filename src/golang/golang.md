@@ -1049,6 +1049,18 @@ go 对windows 版本支持介绍如：
 
 
 
+#### linux 
+
+linux 交叉编译
+
+```shell
+# linux 编译使用 CGO_ENABLED=0 （让 Go 程序完全静态链接，不依赖 glibc），选项防止因 glibc 造成的跨平台报错
+# 不依赖任何系统库（包括 glibc），可在任意同架构 Linux 上运行。
+CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -ldflags "-s -w" '-tags=plugin' ./cmd/dschat;upx -9 ./dschat
+```
+
+
+
 ## 附录
 
 学习资源

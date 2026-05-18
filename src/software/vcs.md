@@ -765,6 +765,9 @@ git checkout -b <branchName> remotes/origin/<branchName>
 git checkout -b trys-190329/krpano remotes/origin/trys-190329/krpano 
 git checkout -b open_ticket origin/open_ticket
 
+# 创建无历史分支
+git checkout --orphan fresh-start
+
 # 分支简写
 # Method 2
 git branch <branchName>
