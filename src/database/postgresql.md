@@ -546,6 +546,8 @@ pgsql 复制分为物理复制、逻辑复制。
 ```shell
 # 命令行导出sql
 pg_dump -U postgres -h 123.57.63.25 -p 39751 sbh > sbh_backup.sql
+# 仅导入结构
+pg_dump -U postgres -h 123.57.63.25 -p 39751 sbh --schema-only > sbh_backup_struct.sql
 
 # 命令格式
 pg_dump -U 用户名 -h 主机地址 -p 端口 数据库名 > 备份文件.sql

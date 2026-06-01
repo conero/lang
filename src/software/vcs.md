@@ -741,6 +741,18 @@ git diff --stat master origin/master
 git checkout dev .gitignore
 ```
 
+需查看远程分支的处理方式
+
+```shell
+# 当存在多个 remote 时，需指定对应的 origin
+git fetch origin
+
+# 查看分支分支列表
+git branch -a
+```
+
+
+
 
 
 > 本地分支查看
@@ -1373,6 +1385,9 @@ gitk master
 
 # 指定一点
 gitk --since='1 day'
+
+# 查看去哪不
+gitk --all
 ```
 
 
