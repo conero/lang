@@ -418,6 +418,7 @@ ORDER BY
 递归查询
 
 ```sql
+-- 实例
 WITH recursive tree as (
 	select dept_id, dept_name, parent_id from sys_dept
 	-- 起点
@@ -430,16 +431,35 @@ WITH recursive tree as (
 )
 select * from tree
 ;
+
+
+-- 实例1
+WITH recursive tree as (
+	select group_id, title, parent_id, managers from card_group
+	-- 起点
+	-- where dept_id = 1995695440665133058
+	 where parent_id = 0 and del_flag = 0 and pro_code = '202602'
+	UNION all
+	select cg.group_id, cg.title, cg.parent_id, cg.managers from card_group cg		
+	-- 关系
+	inner join tree on cg.parent_id = tree.group_id and cg.del_flag = 0
+)
+select * from tree order by tree.parent_id, tree.group_id desc
+;
+
 ```
 
 
 
 
 
-查询是否在组合中
+查询是否在组合中（类似 mysql 的 find_in_set），可使用方法 <code>**COALESCE**(**array_position**(**string_to_array**(leader, ','), sys_user.user_id::**text**), 0) > 0</code>
 
 ```sql
 select * from sys_dept where '2014257704062095361' = any(string_to_array(leader, ','));
+
+select * from sys_user where status = '0' and exists (select 1 from sys_dept where status = '0'  
+	and length(trim(leader)) > 0 and COALESCE(array_position(string_to_array(leader, ','), sys_user.user_id::text), 0) > 0);
 ```
 
 

@@ -1388,6 +1388,9 @@ source ./<venv-name>/Scripts/Activate.ps1
 # 进入虚拟环境
 # 此时可以进行相关操作
 (<venv-name>)/~/> python -m pip -V
+
+# ubuntu/
+source venv/bin/activate
 ```
 
 
@@ -1415,8 +1418,8 @@ pyenv uninstall 2.7.18
 # 查看已安装的版本
 pyenv versions
 
-# 查看当前 python 版本
-pyenv versions
+# 更新 pyenv 本身
+pyenv update
 ```
 
 

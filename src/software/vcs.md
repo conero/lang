@@ -832,6 +832,32 @@ git checkout toBranch f1.txt t1.shel path/base
 
 
 
+使用 **cherry-pick** 进行分支合并
+
+```shell
+# 已知位于 master 分支，将dev中的部分提交合并到此分支时，为保留提交备注等可使用如下：
+# git cherry-pick -x hash1 hash2 hash3 ...
+git cherry-pick -x b177568a fc77ef15 92780e4c ceaea8fb bbeb644a 5a708bbe c74aa824 41db06e7
+
+# 存在异常
+
+# 确认无实际变更，决定跳过
+git cherry-pick --skip
+
+# 若需保留审计记录
+git commit --allow-empty
+
+# 停止合并
+git cherry-pick --abort
+
+# 继续合并，但 Git 不允许，所以必须用 --allow-empty
+git cherry-pick --continue  
+```
+
+
+
+
+
 #### 删除分支
 
 ```ini

@@ -2189,7 +2189,11 @@ sudo ufw reload
 ```shell
 env | grep -i proxy
 
+# bash
 unset http_proxy;unset https_proxy;unset ftp_proxy;unset no_proxy; unset all_proxy;unset HTTP_PROXY;unset HTTPS_PROXY;unset FTP_PROXY;unset NO_PROXY; unset ALL_PROXY
+
+# fish
+set -e HTTP_PROXY; set -e no_proxy; set -e HTTPS_PROXY; set -e http_proxy; set -e all_proxy; set -e ALL_PROXY; set -e https_proxy; set -e NO_PROXY
 ```
 
 
