@@ -533,6 +533,15 @@ select r.lock_tm, current_timestamp() `now`, TIMESTAMPDIFF(second, r.lock_tm, cu
 -- 日期格式
 select date_format(now(), '%Y-%m-%d %h:%i:%s');
 select date_format(now(), '%Y/%m/%d %h:%i:%s') v_time;
+
+-- 字符串转转时间
+SELECT STR_TO_DATE('2024-06-15 14:30:45', '%Y-%m-%d %H:%i:%s'), 
+	STR_TO_DATE('15/06/2024', '%d/%m/%Y'),
+	STR_TO_DATE('14:30:45', '%H:%i:%s'),
+	STR_TO_DATE('2024年06月15日', '%Y年%m月%d日'),
+	-- 符合 ISO 标准格式，可使用 cast
+	CAST('2024-06-15 14:30:45' AS DATETIME)
+;
 ```
 
 

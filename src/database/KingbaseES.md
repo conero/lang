@@ -50,6 +50,30 @@ initdb -U用户 -m pg -D data目录
 
 
 
+#### linux 
+
+linux 启动程序
+
+```shell
+# bash
+
+# 临时加入环境变量
+export PATH="/opt/Kingbase/ES/V8/KESRealPro/V008R006C008B0020/Server/bin:$PATH"
+
+# 启动服务
+/opt/Kingbase/ES/V8/KESRealPro/V008R006C008B0020/Server/bin/
+sys_ctl -w start -D /opt/Kingbase/ES/V8/data/ -l "/opt/Kingbase/ES/V8/data/sys_log/startup.log"
+
+# 停止服务
+#sys_ctl stop -m fast -w -D ${Data 文件目录}
+sys_ctl stop -m fast -w -D /opt/Kingbase/ES/V8/data/
+
+```
+
+
+
+
+
 ### 概念
 
 #### Schema 模式
