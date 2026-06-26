@@ -268,6 +268,14 @@ Ksql 下命令话查询
 
 
 
+### KDts
+
+启动 KDTS-WEB 端，直接启动 *Kingbase\ES\V8\KESRealPro\V008R006C008B0020\ClientTools\guitools\KDts\KDTS-WEB\bin* 下的 startup 脚本
+
+启动后访问： http://127.0.0.1:54523/#/login  ，默认用户账号： `kingbase kingbase`
+
+
+
 ### 备份/恢复
 
 #### 备份

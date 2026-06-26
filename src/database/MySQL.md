@@ -1773,7 +1773,7 @@ mysqldump  -uroot  -p --all-databases > /data/bakSql/133mysqlbak.sql
 mysqldump -uroot -p --default-character-set=utf8mb4 mysd "--result-file=mysd$(get-date -Format '-yyMMdd').sql"
 
 # linux
-mysqldump -uroot -p --default-character-set=utf8mb4 mysd "--result-file=mysd$(date '+-%y%m%d').sql"
+mysqldump -uroot -p --default-character-set=utf8mb4 mysd "--result-file=mysd$(date '+-%y%m%d%H%M%S%3N').sql"
 ```
 
 

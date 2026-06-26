@@ -551,6 +551,12 @@ lsblk -f
 # 如将 /dev/sda1 挂载到 /mnt/newdisk
 mkdir /mnt/newdisk
 mount /dev/sda1 /mnt/newdisk
+# 取消挂载
+umount /mnt/newdisk
+umount /dev/sda1
+
+# 可通过 mount 查看磁盘挂载情况
+mount
 
 # mount 手动挂载，在服务器重启后会回丢失
 # 因此需要，通过修改 /etc/fstab 实现重启后自动挂载
