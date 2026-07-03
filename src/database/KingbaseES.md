@@ -248,7 +248,7 @@ show server_encoding
 
 Ksql 下命令话查询
 
-```sql
+```shell
 #
 # 命令行查询
 # 查看当前用户及信息
@@ -257,11 +257,20 @@ Ksql 下命令话查询
 # 显示数据库列表
 \l
 
+# 切换数据库
+\c gysrd_gyzcglxt_auth
+
+# 查看连接信息
+\conninfo
+
 # 导入数据
 \i /home/kingbase/xcgypc_ams-240828.sql
 
 # 展示数据表列表
 \dp
+
+# 查看历史支持sql信息
+\s
 ```
 
 
