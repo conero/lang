@@ -1328,6 +1328,10 @@ git config -f .gitmodules submodule.<submoduleName>.branch <branchName>
 # 该文件包含了所有重建该仓库 master 分支所需的数据
 # git bundle create <name>.bundle [提交区间]
 git bundle create <name>.bundle HEAD master
+# 指定 hash1..hash2
+git bundle create patch.bundle 388833..HEAD
+
+
 # 恢复打包文件
 git clone <name>.bundle [<dirName>]
 
@@ -1342,6 +1346,10 @@ git fetch <bundleNamePath> master:other-master
 
 # 拉取，外部 git 更改打包文件同步
 git fetch ../bigexpwxapp2021-210519/c210519 master
+git merge FETCH_HEAD
+
+# 直接使用 pull 拉取文件
+git pull ../bigexpwxapp2021-210519/c210519 master
 
 # 将 <commit_id> -> <commit_id> 打包为导出
 git diff --name-only <commit_id1> <commit_id1> | xargs tar -zcvf <path>
@@ -1455,8 +1463,12 @@ git svn dcommit
 # 拉取最新代码（当前分支）
 git svn rebase
 
-# 显示参照
+# 显示参照（tag/branch）
 git show-ref
+# 只显示标签
+git show-ref --tags
+# 只显示分支
+git show-ref --heads
 ```
 
 

@@ -145,6 +145,11 @@ select now() "时间",
 	to_timestamp(1619773291) "时间戳转时间", 
 	EXTRACT(EPOCH FROM NOW())::INTEGER "时间转时间戳", 
 	to_timestamp(EXTRACT(EPOCH FROM NOW())::INTEGER) "时间戳转时间2";
+
+# 日志格式化，及日期提取
+select to_char(now(), 'yyyy-mm-dd hh24:mi:ss'), to_char(now(), 'yyyymmddhh24miss'), 
+	extract(year from now()) as year, extract(hour from now()) as year
+;
 ```
 
 
@@ -319,6 +324,9 @@ FROM member_user_bk b
 WHERE 
   u.user_id = b.user_id  
   AND length(b.pw_type) > 0; 
+
+# 多表关联
+UPDATE guest_user u SET guest_sort = d.dict_value FROM sys_dict_data d WHERE TRIM(u.guest_sort) = TRIM(d.dict_label);
 ```
 
 
@@ -460,6 +468,30 @@ select * from sys_dept where '2014257704062095361' = any(string_to_array(leader,
 
 select * from sys_user where status = '0' and exists (select 1 from sys_dept where status = '0'  
 	and length(trim(leader)) > 0 and COALESCE(array_position(string_to_array(leader, ','), sys_user.user_id::text), 0) > 0);
+```
+
+
+
+
+
+**正则查询**
+
+`~` 正则匹配， `~*` 正则不区分大小写，`!~` 正则不匹配。
+
+```sql
+select u.guest_sort, u.* from guest_user u where length(TRIM(u.guest_sort)) > 0 and TRIM(u.guest_sort) !~ '^[\d]+$';
+
+-- 匹配包含 abc 的记录（区分大小写）
+SELECT * FROM guest_user WHERE guest_name ~ 'abc';
+
+-- 包含 abc，不区分大小写
+SELECT * FROM guest_user WHERE guest_name ~* 'abc';
+
+-- 以 13 开头的手机号
+SELECT * FROM guest_user WHERE phone ~ '^13[0-9]{9}$';
+
+-- 不以数字开头
+SELECT * FROM guest_user WHERE guest_name !~ '^[0-9]';
 ```
 
 
