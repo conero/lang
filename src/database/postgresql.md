@@ -616,6 +616,13 @@ psql -U postgres -d sbh_25 -f /home/edat/conero/repository/conero/e-birdnest/exp
 
 
 
+**通过psql工具导出指定的csv数据**
+
+```shell
+# 格式如，文件“current-dir-file.csv”为进入的当前目录
+\copy (SELECT id, name FROM users) TO 'current-dir-file.csv' WITH CSV HEADER;
+```
+
 
 
 或使用 psql 命令行工具导入SQL

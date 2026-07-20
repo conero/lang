@@ -1728,6 +1728,22 @@ mysqldump <oldDbname> -u root -p<password> --add-drop-table | mysql <toNewDb> -u
 
 
 
+使用mysql命令行导出查询数据
+
+```sql
+-- 格式
+SELECT 列1, 列2, ... FROM 表名 WHERE 条件
+INTO OUTFILE '/path/to/your/file.csv'
+FIELDS TERMINATED BY ',' 
+OPTIONALLY ENCLOSED BY '"'
+LINES TERMINATED BY '\n';
+
+-- 需要选项目标是否在中
+SHOW VARIABLES LIKE 'secure_file_priv';
+```
+
+
+
 
 
 ### mysqldump
