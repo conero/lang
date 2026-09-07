@@ -366,3 +366,13 @@ Markdown to PDF，主要是通过模板生成tex文件，然后渲染成pdf。�
 方法一：手动重复打印，即打印后将纸放回后再次打印。原件放置一般都是靠左上角，
 
 <img src="./image/wecando/print-id.png" style="zoom: 50%;" />
+
+
+
+
+
+
+
+### 资源简介
+
+- https://guenhter.github.io/githubstats/   github 基于 git start 的编程语言排名

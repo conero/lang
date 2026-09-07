@@ -886,6 +886,20 @@ npx serve
 
 
 
+### 服务器相关工具
+
+#### mkcert localhost 证书生成
+
+github 地址： https://github.com/FiloSottile/mkcert
+
+```shell
+mkcert example.com "*.example.com" example.test localhost 127.0.0.1 ::1
+```
+
+
+
+
+
 ## 网络
 
 ### 基本知识概述

@@ -1129,6 +1129,9 @@ unzip -v ./upgrade-list/blockd_ow-zzt-211020-02-failure.zip
 
 # 解压并默认覆盖已经存在的文件
 unzip -o file_name.zip
+
+# 查看zip文档内容，而不压缩
+unzip -l file_name.zip
 ```
 
 

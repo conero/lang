@@ -468,6 +468,10 @@ select * from sys_dept where '2014257704062095361' = any(string_to_array(leader,
 
 select * from sys_user where status = '0' and exists (select 1 from sys_dept where status = '0'  
 	and length(trim(leader)) > 0 and COALESCE(array_position(string_to_array(leader, ','), sys_user.user_id::text), 0) > 0);
+	
+
+select array_position(string_to_array('1,2,3,4,67', ','), '67');
+select coalesce(array_position(string_to_array('1,2,3,4,67', ','), '6'), 0);
 ```
 
 
@@ -516,6 +520,18 @@ select c.code_id, c.invite_code, c.status, g.guest_name, g.company, g.post, i.in
 
 
 
+类似mysql的 group_concat 函数
+
+```shell
+select * from (select user_id, user_type, group_id, type_id, count(1) vcc, string_agg(distinct card_id::text, ', ') cardList from card_apply where del_flag = 0 and pro_code = '202601' group by user_id, user_type, group_id, type_id) t where t.vcc > 1; 
+```
+
+
+
+
+
+
+
 ### SQL 查询
 
 ```sql
@@ -545,6 +561,17 @@ VACUUM ANALYZE guest_invite;
 
 
 ### psql
+
+登录数据库如
+
+```shell
+# 指定数据库
+psql -U postgres -d xsbh
+```
+
+
+
+
 
 sql 查询工具
 

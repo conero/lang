@@ -459,6 +459,16 @@ git log $branchName
 
 
 
+严格是时间区限制日期获取
+
+```shell
+git log dev --author='Joshua Conero' --since='2026-08-20 00:00:00 +0800' --before='2026-08-21 00:00:00 +0800' --oneline
+```
+
+
+
+
+
 输出日志的美化格式。
 
 ```shell
@@ -1396,6 +1406,9 @@ ubatchgz="../ubatch/bfcommit-$(date +%s%6N).tar.gz";git diff HEAD^ --name-only |
 
 # 仅打包非删除的文件列表
 git archive --format=zip -o zzt-211020-02.zip HEAD $(git diff v0.0.1 --name-only --diff-filter=ACMR)
+
+# 打包当前分支最新代码
+git archive -o "../auth-v2-$(git rev-parse --short HEAD)-$(git log -1 --date=format:'%Y%m%d' --format=%ad).zip" HEAD
 ```
 
 

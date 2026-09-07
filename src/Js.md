@@ -97,6 +97,19 @@ yarn install --frozen-lockfile
 
 
 
+npm build 的错误 `Reached heap limit Allocation failed - JavaScript heap out of memory`
+
+```shell
+# 通过shell 修改环境变量值 （shell） 下
+export NODE_OPTIONS="--max-old-space-size=8192"
+```
+
+
+
+
+
+
+
 ### yarn
 
 yarn 工具，npm包管理工具
