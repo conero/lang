@@ -106,6 +106,24 @@ export NODE_OPTIONS="--max-old-space-size=8192"
 
 
 
+npm 安装程序临时指定镜像
+
+```shell
+npm install --registry=https://registry.npmmirror.com
+
+# 按照 package.json 安装包
+npm ci --registry=https://registry.npmmirror.com
+```
+
+
+
+npm 报错 ssl 证书无效
+
+```shell
+# 关闭 SSL 验证
+npm config set strict-ssl false
+```
+
 
 
 

@@ -1155,6 +1155,36 @@ OsStr
 
 
 
+原始字符串类似
+
+```rust
+// Character (字符), 类型：char, 大小: 4 字节 (32位)
+let character = 'H';
+// (字符串字面量)，类型：&'static str
+let string = "hello";
+// Raw string (原始字符串)
+// 类型：&'static str
+let raw_string = r#"hello"#;
+// Byte (字节)，类型： u8 / 只能是 ASCII 字符（0-127）
+let byte = b'H';
+// Byte string (字节字符串)
+// 类型： &'static [u8; N]
+let byte_string = b"hello";
+// Raw byte string (原始字节字符串)
+// 类型： &'static [u8; N]
+let raw_byte_string = br#"hello"#;
+// C string， (C 字符串)
+// 类型: &'static CStr
+let c_string = c"hello";
+// Raw C string (原始 C 字符串)
+// 类型: &'static CStr
+let raw_c_string = cr#"hello"#;
+```
+
+
+
+
+
 类型转换
 
 ```rust
@@ -3896,11 +3926,12 @@ use std::{
 
 - [Rust 程序设计语言-简体中文](https://kaisery.github.io/trpl-zh-cn/)
 - [cargo-doc](https://doc.rust-lang.org/cargo/)
-- [Rust 官方文档中文翻译 ](https://rustwiki.org/zh-CN/)   github地址 https://github.com/rust-lang-cn
+- [Rust 官方文档中文翻译 ](https://rustwiki.org/zh-CN/)   github地址 https://github.com/rust-lang-cn ，入门教程 https://github.com/rust-lang-cn/book-cn
 - [图解 Rust 编译器与语言设计 | Part1：Rust 编译过程与宏展开](https://cloud.tencent.com/developer/article/1792684)
 - [Rust no-std 工程实践](https://zhuanlan.zhihu.com/p/395670603)
 - [rust通过代码实际学习知识以及概念](https://github.com/rust-lang/rustlings)
 - [Rust 中文资源](https://github.com/rust-lang-cn)  github 组织，Rust 中文翻译项目组
+- Rust语言圣经  https://github.com/sunface/rust-course
 
 
 

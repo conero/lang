@@ -1975,7 +1975,7 @@ _挖矿是个将待确认的交易数据包含到区块链中，从而完成对�
 
 - mips         RISC处理器（Microprocessor without interlocked piped stages），无内部互锁流水级的微处理器
 
-- ppc           RISC处理器，PowerPC
+- ppc           RISC处理器，PowerPC/powerpc64
 
 - loongArch 龙架构，la32、la64
 

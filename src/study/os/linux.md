@@ -449,6 +449,7 @@ du -h [目录名]   #查看指定文件夹下的所有文件大小（包含子�
 
 # 查看当前顶级目录下文件大小，并排逆序
 du -sh /* | sort -hr
+du -sh /home/conero/console/* | sort -rf
 
 # 显示占用空间最大的前10个顶级目录
 du -sh /* | sort -hr | head -n 10
@@ -580,11 +581,23 @@ umount /opt/Kingbase/install/
 ```shell
 # 如果 /dev/sdb1 是 NTFS 文件系统，可以使用 ntfsfix 工具修复。
 sudo ntfsfix /dev/sdb1
+# 确保分区未挂载，然后清除脏标志
+sudo ntfsfix -d /dev/sdb1
 
 # 通过 lsblk -f 显示文件系统类型
 
 # 修改后手动挂载
+# 该方法挂载与点击图标一样的，会自动生成标识目录
+# udisksctl 是 udisks2 守护进程的命令行客户端。它的设计目标是让非 root 用户也能方便地管理可移动存储设备（如 U 盘、移动硬盘），背后通过 polkit 进行权限控制，而不是依赖
+udisksctl mount -b /dev/sdb1
+
+# 手动挂载到，指定目录
 sudo mount /dev/sdc1 /media/conero/
+
+# 卸载挂载
+udisksctl unmount -b /dev/sdb1
+# 安全弹出（可选）
+udisksctl power-off -b /dev/sdb
 ```
 
 
@@ -1113,6 +1126,9 @@ tar -czvf path-dist.tar.gz ./dist
 tar -czvf path-dist.tar.gz -C ./dist .
 # 过滤文件
 tar -czvf ksjpm_demo_flow.tar.gz --exclude='runtime' --exclude='uploads' --exclude='.git' ksjpm_demo_flow/
+
+# 查看 gz 文件而不解压，用于预览
+tar -ztvf /media/conero/bfu-2510/下载.tar.gz
 
 # zip 压缩
 $ zip

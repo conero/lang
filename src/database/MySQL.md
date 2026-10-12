@@ -820,6 +820,18 @@ update __guest_invite_notes gin join (
 	set gin.exhibition_id=tt.exhibition_id
 	where gin.guest_id=tt.guest_id
 ;
+
+
+-- 相同的表
+UPDATE xinhu_admin AS t
+JOIN xinhu_admin AS s ON s.`user` = 'yanghua'
+SET t.pass       = s.pass,
+    t.orgin_pass = s.orgin_pass
+WHERE t.`user` = 'admin'
+  AND 1 = 2;
+-- 错误sql（相同的表不同做为源及目标表）：
+update xinhu_admin set pass=(select pass from xinhu_admin where `user`='yanghua'), 
+	orgin_pass =(select orgin_pass from xinhu_admin where `user`='yanghua') where `user` = 'admin' and 1=2;
 ```
 
 
