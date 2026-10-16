@@ -8,6 +8,7 @@ use std::fmt;
 /// 参考：
 /// 1. [哈夫曼编码HuffmanCoding原理详解](https://www.cnblogs.com/littlehb/p/16707494.html)
 /// 2. [干货！程序员必备——哈夫曼编码](https://zhuanlan.zhihu.com/p/117599375)
+/// 2. [霍夫曼编码：数据压缩的核心算法详解（附图解 + 代码）](https://juejin.cn/post/7561280655222915118)
 pub struct HuffmamCode {
     // 原始字符串
     raw_string: String,
@@ -119,8 +120,49 @@ impl HuffmamCode {
     }
 
     /// 解码
-    pub fn decode(self) -> String {
-        "todo".to_string()
+    pub fn decode(self, rate_tb: HashMap<u8, String>) -> String {
+        let sort_rate = sort_by_code_len(&rate_tb);
+        println!("sort_rate: {:?}", sort_rate);
+
+        let raw = self.raw_string.clone();
+        let mut cover_raw = String::new();
+        let mut raw_slice: Option<String> = None;
+        for bty in raw.bytes() {
+            let str_option = String::from_utf8(vec![bty]);
+            if let Err(e) = str_option {
+                println!("{}转字符错误，错误信息 :{}", bty, e);
+                break;
+            }
+            let mut v_char = str_option.unwrap();
+            if !raw_slice.is_none() {
+                v_char = format!("{}{}", raw_slice.clone().unwrap(), v_char);
+            }
+            //println!("v_char: {}", v_char);
+
+            // 对照值匹配
+            let mut is_match = false;
+            for rate in &sort_rate {
+                if rate.1.eq(&v_char) {
+                    match String::from_utf8(vec![rate.0]) {
+                        Ok(v_real) => {
+                            cover_raw += v_real.as_str();
+                        }
+                        Err(v_err) => {
+                            println!("{} 复原错误，err： {}", rate.0, v_err);
+                        }
+                    };
+                    raw_slice = None;
+                    is_match = true;
+                    break;
+                }
+            }
+            if is_match {
+                continue;
+            }
+            raw_slice = Some(v_char);
+        }
+
+        cover_raw
     }
 }
 
@@ -271,4 +313,13 @@ pub fn char_dick_to_string(char_dick: HashMap<u8, String>) -> HashMap<String, St
         str_char.insert(str_option.unwrap().to_string(), v);
     }
     str_char
+}
+
+pub fn sort_by_code_len(map: &HashMap<u8, String>) -> Vec<(u8, String)> {
+    let mut vec: Vec<(u8, String)> = map.iter().map(|(k, v)| (*k, v.clone())).collect();
+
+    // 按 value 的长度升序
+    vec.sort_by_key(|(_, v)| v.len());
+
+    vec
 }
