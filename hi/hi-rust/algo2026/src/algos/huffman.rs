@@ -1,6 +1,13 @@
 use std::collections::HashMap;
+use std::fmt;
 
 /// 霍夫曼编码是由美国计算机科学家 大卫·霍夫曼（David A. Huffman） 在 1952 年提出的一种前缀编码（Prefix Code），用于无损数据压缩。
+///
+/// 实际传输时，通常会把码表或频率表一起发给接收方
+///
+/// 参考：
+/// 1. [哈夫曼编码HuffmanCoding原理详解](https://www.cnblogs.com/littlehb/p/16707494.html)
+/// 2. [干货！程序员必备——哈夫曼编码](https://zhuanlan.zhihu.com/p/117599375)
 pub struct HuffmamCode {
     // 原始字符串
     raw_string: String,
@@ -11,8 +18,7 @@ impl HuffmamCode {
         HuffmamCode { raw_string }
     }
 
-    /// 编码
-    pub fn encode(self) -> String {
+    pub fn encode_with(self) -> (String, HashMap<u8, String>) {
         let input_raw = self.raw_string.clone();
         // 获取元素统计值
         let mut byte_count = HashMap::new();
@@ -56,29 +62,33 @@ impl HuffmamCode {
                         left_leaf: Box::new(v_left),
                         right_leaf: Box::new(v_right),
                         top_value: v_top_value,
+                        level: 0,
                     })
                 }
                 Some(v) => v,
             };
-            let v_top_value = v_hfm_top.get_value();
+            let v_top_value = v_hfm_top.get_value() + v;
+            let v_level = v_hfm_top.get_level() + 1;
             hfm_top = if v_top_value < pure_leaf.get_value() {
                 Some(HuffmamTreeNode::Nest(HuffmamTree {
                     left_leaf: Box::new(v_hfm_top),
                     right_leaf: Box::new(pure_leaf),
                     top_value: v_top_value,
+                    level: v_level,
                 }))
             } else {
                 Some(HuffmamTreeNode::Nest(HuffmamTree {
                     left_leaf: Box::new(pure_leaf),
                     right_leaf: Box::new(v_hfm_top),
                     top_value: v_top_value,
+                    level: v_level,
                 }))
             };
         }
 
         let huffman_tree_option = hfm_top.unwrap().get_huffman_tree();
         if huffman_tree_option.is_none() {
-            return "".to_string();
+            return ("".to_string(), HashMap::new());
         }
         let huffman_tree: HuffmamTree = huffman_tree_option.unwrap();
         let huffman_char_dick = tree_cover_char_dick(&huffman_tree);
@@ -87,7 +97,7 @@ impl HuffmamCode {
             "huffman_str_dick: {:?}",
             char_dick_to_string(huffman_char_dick.clone())
         );
-        println!("huffman_tree: {:?}", huffman_tree);
+        println!("huffman_tree: \n{:?}", huffman_tree);
 
         let mut encode_dick = String::new();
         for v_byte in input_raw.bytes() {
@@ -99,6 +109,12 @@ impl HuffmamCode {
             };
         }
 
+        (encode_dick, huffman_char_dick)
+    }
+
+    /// 编码
+    pub fn encode(self) -> String {
+        let (encode_dick, _) = self.encode_with();
         encode_dick
     }
 
@@ -109,10 +125,31 @@ impl HuffmamCode {
 }
 
 /// 树或子叶
-#[derive(Clone, Debug)]
+#[derive(Clone)]
 pub enum HuffmamTreeNode {
     Nest(HuffmamTree), // 递归树
     Value(u8, i32),    // 值, (值，权)
+}
+
+impl fmt::Debug for HuffmamTreeNode {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match self {
+            HuffmamTreeNode::Value(v, w) => {
+                // 自定义输出：比如把 v 当成字符打印
+                write!(f, "{}:{}", *v as char, w)
+            }
+            HuffmamTreeNode::Nest(tree) => {
+                // Nest 交给 HuffmamTree 自己的 Debug
+                let level = tree.level as usize;
+                write!(
+                    f,
+                    "Tree(\n{}{:?})\n",
+                    "  ".to_string().repeat(level + 1),
+                    tree
+                )
+            }
+        }
+    }
 }
 
 impl HuffmamTreeNode {
@@ -121,6 +158,13 @@ impl HuffmamTreeNode {
         match self {
             HuffmamTreeNode::Value(_, value) => value.clone(),
             HuffmamTreeNode::Nest(hfm) => hfm.top_value,
+        }
+    }
+
+    pub fn get_level(&self) -> i32 {
+        match self {
+            HuffmamTreeNode::Value(_, value) => 0,
+            HuffmamTreeNode::Nest(hfm) => hfm.level,
         }
     }
 
@@ -135,11 +179,22 @@ impl HuffmamTreeNode {
 ///  霍夫曼树（最优二叉树）
 ///
 ///  左树小-0, 右树大-1（二叉树为0或1）
-#[derive(Clone, Debug)]
+#[derive(Clone)]
 pub struct HuffmamTree {
     pub left_leaf: Box<HuffmamTreeNode>,
     pub right_leaf: Box<HuffmamTreeNode>,
     pub top_value: i32,
+    pub level: i32,
+}
+
+impl fmt::Debug for HuffmamTree {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        write!(
+            f,
+            "T:{}, L -> {:?}, R -> {:?}",
+            self.top_value, self.left_leaf, self.right_leaf
+        )
+    }
 }
 
 /// 左树和右树相加获取顶点值
@@ -147,22 +202,28 @@ pub fn sum_top_value(left: &HuffmamTreeNode, right: &HuffmamTreeNode) -> i32 {
     left.get_value() + right.get_value()
 }
 
-pub fn tree_cover_char_dick(tree: &HuffmamTree) -> HashMap<&u8, String> {
-    let mut chat_dick = HashMap::new();
+pub fn tree_cover_char_dick(tree: &HuffmamTree) -> HashMap<u8, String> {
+    let mut char_dick = HashMap::new();
     // left leaf
     match &*tree.left_leaf {
         HuffmamTreeNode::Value(v_char, _) => {
-            chat_dick.insert(v_char, "0".to_string());
+            let current_val = if let Some(history) = char_dick.get(v_char) {
+                String::from(history)
+            } else {
+                String::new()
+            };
+            char_dick.insert(*v_char, current_val + "0");
         }
         HuffmamTreeNode::Nest(child) => {
+            //let child_dick = tree_cover_char_dick(&child, Some(char_dick.clone()));
             let child_dick = tree_cover_char_dick(&child);
             for (ck, cv) in child_dick {
-                match chat_dick.get(&ck) {
+                match char_dick.get(&ck) {
                     Some(fv) => {
-                        chat_dick.insert(&ck, String::from(fv) + &*cv);
+                        char_dick.insert(ck, format!("0{}{}", fv, cv));
                     }
                     None => {
-                        chat_dick.insert(&ck, cv);
+                        char_dick.insert(ck, format!("0{}", cv));
                     }
                 }
             }
@@ -172,30 +233,36 @@ pub fn tree_cover_char_dick(tree: &HuffmamTree) -> HashMap<&u8, String> {
     // right leaf
     match &*tree.right_leaf {
         HuffmamTreeNode::Value(v_char, _) => {
-            chat_dick.insert(v_char, "1".to_string());
+            let current_val = if let Some(history) = char_dick.get(v_char) {
+                String::from(history)
+            } else {
+                String::new()
+            };
+            char_dick.insert(*v_char, current_val + "1");
         }
         HuffmamTreeNode::Nest(child) => {
+            //let child_dick = tree_cover_char_dick(&child, Some(char_dick.clone()));
             let child_dick = tree_cover_char_dick(&child);
             for (ck, cv) in child_dick {
-                match chat_dick.get(&ck) {
+                match char_dick.get(&ck) {
                     Some(fv) => {
-                        chat_dick.insert(&ck, String::from(fv) + &*cv);
+                        char_dick.insert(ck, format!("1{}{}", fv, cv));
                     }
                     None => {
-                        chat_dick.insert(&ck, cv);
+                        char_dick.insert(ck, format!("1{}", cv));
                     }
                 }
             }
         }
     };
 
-    chat_dick
+    char_dick
 }
 
-pub fn char_dick_to_string(char_dick: HashMap<&u8, String>) -> HashMap<String, String> {
+pub fn char_dick_to_string(char_dick: HashMap<u8, String>) -> HashMap<String, String> {
     let mut str_char = HashMap::new();
     for (k, v) in char_dick {
-        let str_option = String::from_utf8(vec![*k]);
+        let str_option = String::from_utf8(vec![k]);
         if let Err(e) = str_option {
             println!("{}转字符错误，错误信息 :{}", k, e);
             break;
