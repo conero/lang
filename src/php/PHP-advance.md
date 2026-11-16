@@ -497,6 +497,20 @@ httpd -t
 
 
 
+##### 编译
+
+PHP 7.2 的 zip 扩展依赖 libzip.so.4（在大多数 Linux 发行版的软件包管理中，这个库通常由 libzip4 包提供）。
+
+```shell
+# 如 ubuntu 26.04 无 libzip4，可临时将 libzip5 改为 4版本适配
+cd /usr/lib/x86_64-linux-gnu
+sudo ln -s libzip.so.5 libzip.so.4
+```
+
+
+
+
+
 ### 变量
 
 #### 可变变量
@@ -541,6 +555,17 @@ php-fpm  为 *FastCGI Process Manager* 的简称，即FastCGI 进程管理器。
 php -i
 # 查看服务的模块
 php -m
+```
+
+
+
+
+
+安全配置
+
+```ini
+# 隐藏版本号
+expose_php = Off
 ```
 
 

@@ -686,6 +686,22 @@ ln -s /usr/local/nginx/sbin/nginx /usr/local/bin/
 
 
 
+ubuntu 下编译
+
+```shell
+# 如果安装失败可以执行它：刷新软件源列表并重试
+#sudo apt update
+# 安装依赖
+sudo apt install -y build-essential libpcre3-dev zlib1g-dev libssl-dev
+# 开启 ssl/http2等
+./configure --prefix=/usr/local/nginx --with-http_stub_status_module --with-http_ssl_module --with-http_v2_module
+make -j$(nproc);sudo make install
+```
+
+
+
+
+
 nginx 设置站点访问密码，主要加密工具：`htpasswd` 和 `openssl`
 
 ```shell

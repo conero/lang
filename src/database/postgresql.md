@@ -601,6 +601,11 @@ select name,setting,context from pg_settings where name like '%encoding%';
 
 # 查看数据表
 \dt
+\dt portal_edition_review_file
+# 查看数据表DLL
+\d+ portal_edition_review_file
+# 查看命令的帮助信息
+\? [command]
 
 # 查看数据库服务器版本号
 select version();

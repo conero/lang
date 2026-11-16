@@ -131,6 +131,8 @@ sqlcmd -S 127.0.0.1 -U conero
 
 当前版本号 V8
 
+默认端口：5236
+
 
 
 一个数据库，为其单独实例，类似于 oracle。
@@ -219,6 +221,16 @@ select * FROM v$license;
 -- 版本信息查询
 SELECT * FROM V$VERSION;
 ```
+
+
+
+#### disql 客户端
+
+```shell
+SYSDBA/blockD7890@localhost:5237
+```
+
+
 
 
 

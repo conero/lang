@@ -1583,7 +1583,15 @@ select user,host from mysql.user;
 开启远程连接，创建远程服务用户：
 
 ```mysql
-create  user 'root'@'%' identified by 'Dw......';
+create user 'root'@'%' identified by 'Dw......';
+
+-- 赋予所有数据库的所有权限（最高权限，等同于超级管理员）
+GRANT ALL PRIVILEGES ON *.* TO 'root'@'%' WITH GRANT OPTION;
+
+-- 或仅赋予特定数据库的权限（更安全）
+GRANT ALL PRIVILEGES ON ksj_dsjj_pm.* TO 'root'@'%';
+
+ALTER USER 'root'@'%' IDENTIFIED BY '新密码';
 ```
 
 

@@ -18,7 +18,7 @@ KingbaseES是人大金仓自主研发的企业级大型通用数据库管理系�
 
 - ksql        命令行SQL连接工具
 - Kstudio  SQL连接客户端（基于[Dbeaver](https://github.com/dbeaver/dbeaver)开发）
-- [KDts](https://help.kingbase.com.cn/v8/development/develop-transfer/kdts-plus/index.html)       oracle，pgsql，mysql等数据迁移工具 
+- [KDts](https://help.kingbase.com.cn/v8/development/develop-transfer/kdts-plus/index.html)       oracle，pgsql，mysql等数据迁移工具 。不可单独安装，需安装完整数据库软件，其包含在数据库软件内
 
 
 
