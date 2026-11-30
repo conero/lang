@@ -768,6 +768,19 @@ echo 3 > /proc/sys/vm/drop_caches
 
 
 
+#### rsync 文件同步
+
+如同步文件到目标，单项文件同步命令（支持不同服务器的数据或文件同步）
+
+```shell
+# 忽略错误
+rsync -h -av --progress --ignore-errors /home/edat/conero/com.blockdata/source/ /run/media/conero/NETAC/block/codeys/
+```
+
+
+
+
+
 ### 服务(进程)管理
 
 linux  服务管理一般由 **service** 和 **systemd** 两个命令管理，后者出现晚于前置，因此其基本上后向兼容与它。
@@ -1152,6 +1165,32 @@ unzip -o file_name.zip
 # 查看zip文档内容，而不压缩
 unzip -l file_name.zip
 ```
+
+
+
+gzip 要求及解压
+
+```shell
+# 执行后生成 prod-backup_20260417.sql，原 .gz 文件会被删除。
+gzip -d prod-backup_20260417.sql.gz
+
+# 解压并保留
+gzip -dk prod-backup_20260417.sql.gz
+# 或
+gunzip -k prod-backup_20260417.sql.gz
+
+#
+# 文件加压
+# 压缩并删除原文件
+gzip prod-backup_20260417.sql
+# 压缩并保留原文件
+# gzip -k 新版存在
+gzip -k prod-backup_20260417.sql
+# gzip -k，不存在时使用 gzip -c 代替
+gzip -c kpa_admin-261119.sql > kpa_admin-261119.sql.gz
+```
+
+
 
 
 
