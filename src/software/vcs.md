@@ -1392,7 +1392,7 @@ git archive --format=zip -o update.zip HEAD $(git diff --name-only HEAD^)
 # 打包最后两个版本修改的文件
 git archive --format=zip -o update.zip HEAD $(git diff --name-only HEAD~2)
 
-# 打包两个分枝之间差别的文件
+# 打包两个分支之间差别的文件
 git archive --format=zip -o update.zip HEAD $(git diff --name-only master fix-error)
 
 # 导出当前更改的文件（未提交时），实际存在问题。不是与目录上实际看到的文件列表

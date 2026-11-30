@@ -729,6 +729,9 @@ vi ~/.bash_profile
 export PATH=/opt/gypc_ams/php-7.2.34/sapi/cli/:/opt/gypc_ams/php-7.2.34/sapi/fpm/:$PATH
 source ~/.bash_profile
 
+# 当前目录临时加入环境变量
+export PATH=$(pwd):$PATH
+
 # ubuntu 中 sudo 用户变量设置
 sudo visudo
 ```
