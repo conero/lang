@@ -4,3 +4,6 @@ version = "0.1.0"
 edition = "2024"
 
 [dependencies]
+# 安装开发分支代码
+cli = { git = "https://github.com/conero/uymas-rs", branch = "try", package="uymas_cli" }
+rand = "0.10.5"

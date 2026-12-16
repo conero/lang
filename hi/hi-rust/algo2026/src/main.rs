@@ -1,7 +1,25 @@
+use cli::cmd::{Cmd, CmdRunOs};
+
+pub mod action;
 pub mod algos;
 
 fn main() {
-    huffman_test_case();
+    let mut app = Cmd::new();
+    app.empty(|_args| {
+        println!("rust 版本算法测试程序");
+        println!();
+        println!("支持命令：");
+        println!("huffman       测试霍夫曼编码");
+        println!("arr           数组数据结构测试");
+        println!("      --count [10000]   默认生产1W个数据的大数组");
+        println!("      --max [100]      默认最大随机数");
+    });
+    app.register("huffman", |_args| {
+        println!("huffman测试");
+        huffman_test_case();
+    });
+    app.register("arr", action::arr::action_arr);
+    app.run();
 }
 
 fn huffman_test_case() {
